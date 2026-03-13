@@ -9,7 +9,7 @@ from pathlib import Path
 
 def read_text_file(file_path):
     #TODO Read the contents of the text file into a python string variable. 
-    text = Path(file_path).read_text()
+    text = Path(file_path).read_text(encoding='utf-8')
     return text
 
 def count_specific_word(text, word):
@@ -62,9 +62,7 @@ def calculate_average_word_length(text):
 def count_paragraphs(text):
     #TODO Implement function that counts the total number of paragraphs in the text.
     #Define paragraphs on empty line breaks
-    paragraph_count = 0
-    while re.search(r"\n\n", text):
-        paragraph_count += 1
+    paragraph_count = len(re.findall(r"\n\n", text))
 
     print(paragraph_count)
     return paragraph_count
@@ -74,8 +72,9 @@ def count_sentences(text):
     #Define sentences based on punctuation marks.
     sentence_count = 0
 
-    while re.search(r"(?<=[.!?])+", text):
-        sentence_count += 1
+    #while re.search(r"(?<=[.!?])+", text):
+    sentence_count = len(re.findall(r"(?<=[.!?])+", text))
+        
 
     print(sentence_count)
     return sentence_count

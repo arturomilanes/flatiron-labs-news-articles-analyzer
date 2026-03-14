@@ -31,7 +31,7 @@ class TestPythonAssesment (unittest.TestCase):
         print("count_paragraphs test")
         text = pythonAssessment.read_text_file("News Article for Python Assessment.txt")
         paragraph_count = pythonAssessment.count_paragraphs(text)
-        self.assertEqual(paragraph_count, 18)
+        self.assertEqual(paragraph_count, 19)
 
     def test_count_sentences(self):
         print("count_sentences test")
